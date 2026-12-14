@@ -84,7 +84,7 @@ namespace RefreshRateWpfApp
 
         private bool _allResolutionMode = true;
 
-        public bool AllResolutionMode
+        public bool IsAllResolutionMode
         {
             get { return _allResolutionMode; }
             set
@@ -93,7 +93,7 @@ namespace RefreshRateWpfApp
                 DirtySetting = true;
                 SetActalRefreshRateAndHeaderLabel();
                 SetPossibleRefreshRateList(value);
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AllResolutionMode)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsAllResolutionMode)));
             }
         }
 
@@ -198,7 +198,7 @@ namespace RefreshRateWpfApp
             }
             else
             {
-                SetPossibleRefreshRateList(AllResolutionMode);
+                SetPossibleRefreshRateList(IsAllResolutionMode);
                 SetLabelRefreshRateAndHeader(actualSetting);
             }
         }
@@ -398,7 +398,7 @@ namespace RefreshRateWpfApp
         }
         void SaveToFile()
         {
-            List<string> listToSave = new List<string> { RunStartup.ToString(), RunAsMinimalized.ToString(), AllResolutionMode.ToString(), TestTime.ToString(), "<RES>" };
+            List<string> listToSave = new List<string> { RunStartup.ToString(), RunAsMinimalized.ToString(), IsAllResolutionMode.ToString(), TestTime.ToString(), "<RES>" };
 
             //listToSave.Add(this.textBlockActualRefreshRate.Text.Split('@')[0]);
 
@@ -431,7 +431,7 @@ namespace RefreshRateWpfApp
                     RunAsMinimalized = bool.Parse(line);
 
                     line = file.ReadLine();
-                    AllResolutionMode = bool.Parse(line);
+                    IsAllResolutionMode = bool.Parse(line);
 
                     line = file.ReadLine();
                     TestTime = int.Parse(line);
@@ -522,7 +522,7 @@ namespace RefreshRateWpfApp
         {
             var actualSetting = WinApiWrapper.GetActualResolutionAndRefresRate();
             SetLabelRefreshRateAndHeader(actualSetting);
-            SetPossibleRefreshRateList(AllResolutionMode);
+            SetPossibleRefreshRateList(IsAllResolutionMode);
         }
 
         void SetLabelRefreshRateAndHeader(RefreshDataModel data)
