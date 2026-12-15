@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -32,6 +33,26 @@ namespace RefreshRateAndResolutionChanger
             return false;
 
         }
+
+        //public static bool RefreshMonitorsLists2()
+        //{
+        //    var monitorInfoHandlesList = WinApiWrapper.GetMonitorInfoHandlesList();
+        //    var monitorsNewList = MonitorsName.GetMonitors();
+
+        //    bool namesChanged = !MonitorState.MonitorInfoNamesList
+        //        .Select(a => (a.IdName, a.DisplayName))
+        //        .SequenceEqual(monitorsNewList.Select(a => (a.IdName, a.DisplayName)));
+
+        //    bool handlesChanged = !MonitorState.MonitorInfoHandlesList
+        //        .Select(h => (h.Handle, h.SzDevice, h.Left, h.Top, h.Right, h.Bottom))
+        //        .SequenceEqual(monitorInfoHandlesList.Select(h => (h.Handle, h.SzDevice, h.Left, h.Top, h.Right, h.Bottom)));
+
+        //    MonitorState.MonitorInfoHandlesList.Clear();
+        //    MonitorState.MonitorInfoHandlesList.AddRange(monitorInfoHandlesList);
+        //    MonitorState.MonitorInfoNamesList = monitorsNewList;
+
+        //    return namesChanged || handlesChanged;
+        //}
 
         public static (string resolutionInfo, string displayInfo) ApplyTestSettings(RefreshDataModel resSettings, out RefreshDataModel originalSettings)
         {

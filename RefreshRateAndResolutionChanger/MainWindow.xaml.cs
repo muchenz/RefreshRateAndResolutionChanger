@@ -168,6 +168,15 @@ namespace RefreshRateWpfApp
 
                 OnTimerTick(s, e);
             };
+            SystemEvents.PowerModeChanged += async (s, e) =>
+            {
+                if (e.Mode == PowerModes.Resume)
+                {
+                    await Task.Delay(1500); // czas na inicjalizację sterownika GPU i WMI
+                    SetMonitorsList();
+                    OnTimerTick(s, e);
+                }
+            };
         }
         //List<MonitorInfo> _monitorInfoNamesList = new List<MonitorInfo>();
         private void OnLocationOrSizeChanged(object sender, EventArgs e)
@@ -405,8 +414,8 @@ namespace RefreshRateWpfApp
             PossibleRefreshrateList.Where(a => a.Choosed).Select(a => a.FullNameWithMonitorDisplayAndName.ToString()).ToList().ForEach(a => listToSave.Add(a));
 
             // using (var file = new StreamWriter("RefreshRate.cfg"))
-            var path = Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), "RefreshRate.cfg");
-
+            //var path = Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), "RefreshRate.cfg");
+            var path = Path.Combine(AppContext.BaseDirectory, "RefreshRate.cfg");
 
 
             using (var file = new StreamWriter(path))
@@ -419,7 +428,8 @@ namespace RefreshRateWpfApp
         {
             try
             {
-                var path = Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), "RefreshRate.cfg");
+                //var path = Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), "RefreshRate.cfg");
+                var path = Path.Combine(AppContext.BaseDirectory, "RefreshRate.cfg");
 
                 // using (var file = new StreamReader("RefreshRate.cfg"))
                 using (var file = new StreamReader(path))
