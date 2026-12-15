@@ -62,7 +62,8 @@ namespace RefreshRateAndResolutionChanger
                 return (0, 0);
             }
 
-            var target = MonitorState.MonitorInfoHandlesList.FirstOrDefault(m => m.SzDevice == targetDisplay);
+            //var target = MonitorState.MonitorInfoHandlesList.FirstOrDefault(m => m.SzDevice == targetDisplay);
+            var target = WinApiWrapper.GetMonitorInfoHandlesList().FirstOrDefault(m => m.SzDevice == targetDisplay);
             if (target == null)
             {
                 return (0, 0);
