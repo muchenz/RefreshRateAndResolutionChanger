@@ -11,48 +11,48 @@ namespace RefreshRateAndResolutionChanger
     public  class MonitorService
     {
 
+        //public static bool RefreshMonitorsLists()
+        //{
+        //    var monitorInfoHandlesList = WinApiWrapper.GetMonitorInfoHandlesList();
+
+
+        //    List<MonitorInfo> monitorsNewList = MonitorsName.GetMonitors();
+
+        //    bool monitorsChanged = !MonitorState.MonitorInfoNamesList
+        //        .Select(a => new { a.IdName, a.DisplayName }).SequenceEqual(monitorsNewList.Select(a => new { a.IdName, a.DisplayName }));
+
+        //    if (monitorsChanged)
+        //    {
+
+        //        MonitorState.MonitorInfoHandlesList.Clear();
+        //        MonitorState.MonitorInfoHandlesList.AddRange(WinApiWrapper.GetMonitorInfoHandlesList());
+
+        //        MonitorState.MonitorInfoNamesList = monitorsNewList;
+        //        return true;
+        //    }
+        //    return false;
+
+        //}
+
         public static bool RefreshMonitorsLists()
         {
             var monitorInfoHandlesList = WinApiWrapper.GetMonitorInfoHandlesList();
+            var monitorsNewList = MonitorsName.GetMonitors();
 
+            bool namesChanged = !MonitorState.MonitorInfoNamesList
+                .Select(a => (a.IdName, a.DisplayName))
+                .SequenceEqual(monitorsNewList.Select(a => (a.IdName, a.DisplayName)));
 
-            List<MonitorInfo> monitorsNewList = MonitorsName.GetMonitors();
+            bool handlesChanged = !MonitorState.MonitorInfoHandlesList
+                .Select(h => (h.Handle, h.SzDevice, h.Left, h.Top, h.Right, h.Bottom))
+                .SequenceEqual(monitorInfoHandlesList.Select(h => (h.Handle, h.SzDevice, h.Left, h.Top, h.Right, h.Bottom)));
 
-            bool monitorsChanged = !MonitorState.MonitorInfoNamesList
-                .Select(a => new { a.IdName, a.DisplayName }).SequenceEqual(monitorsNewList.Select(a => new { a.IdName, a.DisplayName }));
+            MonitorState.MonitorInfoHandlesList.Clear();
+            MonitorState.MonitorInfoHandlesList.AddRange(monitorInfoHandlesList);
+            MonitorState.MonitorInfoNamesList = monitorsNewList;
 
-            if (monitorsChanged)
-            {
-
-                MonitorState.MonitorInfoHandlesList.Clear();
-                MonitorState.MonitorInfoHandlesList.AddRange(WinApiWrapper.GetMonitorInfoHandlesList());
-
-                MonitorState.MonitorInfoNamesList = monitorsNewList;
-                return true;
-            }
-            return false;
-
+            return namesChanged || handlesChanged;
         }
-
-        //public static bool RefreshMonitorsLists2()
-        //{
-        //    var monitorInfoHandlesList = WinApiWrapper.GetMonitorInfoHandlesList();
-        //    var monitorsNewList = MonitorsName.GetMonitors();
-
-        //    bool namesChanged = !MonitorState.MonitorInfoNamesList
-        //        .Select(a => (a.IdName, a.DisplayName))
-        //        .SequenceEqual(monitorsNewList.Select(a => (a.IdName, a.DisplayName)));
-
-        //    bool handlesChanged = !MonitorState.MonitorInfoHandlesList
-        //        .Select(h => (h.Handle, h.SzDevice, h.Left, h.Top, h.Right, h.Bottom))
-        //        .SequenceEqual(monitorInfoHandlesList.Select(h => (h.Handle, h.SzDevice, h.Left, h.Top, h.Right, h.Bottom)));
-
-        //    MonitorState.MonitorInfoHandlesList.Clear();
-        //    MonitorState.MonitorInfoHandlesList.AddRange(monitorInfoHandlesList);
-        //    MonitorState.MonitorInfoNamesList = monitorsNewList;
-
-        //    return namesChanged || handlesChanged;
-        //}
 
         public static (string resolutionInfo, string displayInfo) ApplyTestSettings(RefreshDataModel resSettings, out RefreshDataModel originalSettings)
         {
