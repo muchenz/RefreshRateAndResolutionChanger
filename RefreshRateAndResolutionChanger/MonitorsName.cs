@@ -43,7 +43,7 @@ namespace RefreshRateAndResolutionChanger
 
                         foreach (var wmi in wmiNames)
                         {
-                            if (deviceId.Contains(wmi.Key))
+                            if (deviceId.Contains(wmi.Key.Split('\\')[0]))
                             {
                                 friendly = wmi.Value;
                                 break;
@@ -86,9 +86,12 @@ namespace RefreshRateAndResolutionChanger
 
                         string name = Decode(m["UserFriendlyName"] as ushort[]);
                         string manufacturer = Decode(m["ManufacturerName"] as ushort[]);
+                                                
 
-                        string key = instanceName.Split('\\')[1]; // identyfikator sprzętu
+                        var split = instanceName.Split('\\');
+                        string key = split[1] + "\\" + split[2]; // identyfikator sprzętu
 
+                        //string key = instanceName.Split('\\')[1]; // identyfikator sprzętu
                         dict[key] = $"{manufacturer} {name}";
                     }
                 }
