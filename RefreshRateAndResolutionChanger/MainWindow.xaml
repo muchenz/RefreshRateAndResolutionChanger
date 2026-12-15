@@ -73,7 +73,7 @@
                     </GroupBox.HeaderTemplate>
                     <StackPanel Orientation="Vertical" Margin="10 3 10 3">
                         <StackPanel Orientation="Horizontal">
-                            <RadioButton x:Name="RadioButtinAllResMode" IsChecked="{Binding AllResolutionMode}" GroupName="Mode"/>
+                            <RadioButton x:Name="RadioButtinAllResMode" IsChecked="{Binding IsAllResolutionMode}" GroupName="Mode"/>
                             <TextBlock Margin="10,-1,0,0" Text="All Resolution Mode" ></TextBlock>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
