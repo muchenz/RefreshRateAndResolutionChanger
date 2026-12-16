@@ -40,7 +40,8 @@ namespace RefreshRateAndResolutionChanger
 
                         //string friendly = "Unknown";
 
-                        if (string.IsNullOrEmpty(deviceId) || !deviceId.Contains('\\'))
+                        // som drivers (probably not real monitors) return deviceId as null or empty string or not starting with "MONITOR\"
+                        if (string.IsNullOrEmpty(deviceId) || !deviceId.StartsWith("MONITOR\\", StringComparison.OrdinalIgnoreCase))
                         {
                             goto ala; // XDDDD
                         }
