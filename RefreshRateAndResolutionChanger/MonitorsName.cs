@@ -39,22 +39,28 @@ namespace RefreshRateAndResolutionChanger
                         string deviceId = monitor.DeviceID;
 
                         //string friendly = "Unknown";
+
+                        if (string.IsNullOrEmpty(deviceId) || !deviceId.Contains('\\'))
+                        {
+                            goto ala; // XDDDD
+                        }
+
                         string friendly = deviceId.Split('\\')[1];
 
                         foreach (var wmi in wmiNames)
                         {
-                            if (deviceId.Contains(wmi.Key.Split('\\')[0]))
+                            if (deviceId.Contains(wmi.Key))
                             {
                                 friendly = wmi.Value;
                                 break;
                             }
                         }
-
                         result.Add(new MonitorInfo
                         {
                             DisplayName = d.DeviceName,
                             IdName = friendly
                         });
+                    ala:
                         devNum2++;
                         monitor = new WinApiWrapper.DISPLAY_DEVICE();
                         monitor.cb = Marshal.SizeOf(monitor);
@@ -86,12 +92,9 @@ namespace RefreshRateAndResolutionChanger
 
                         string name = Decode(m["UserFriendlyName"] as ushort[]);
                         string manufacturer = Decode(m["ManufacturerName"] as ushort[]);
-                                                
 
-                        var split = instanceName.Split('\\');
-                        string key = split[1] + "\\" + split[2]; // identyfikator sprzętu
+                        string key = instanceName.Split('\\')[1]; // identyfikator sprzętu
 
-                        //string key = instanceName.Split('\\')[1]; // identyfikator sprzętu
                         dict[key] = $"{manufacturer} {name}";
                     }
                 }
