@@ -294,6 +294,12 @@ namespace RefreshRateWpfApp
         {
             foreach (var item in PossibleRefreshrateList)
             {
+                // for same monitors skip 
+                if (MonitorState.MonitorInfoNamesList.Count(a =>a.IdName == item.MonitorIdName) > 1)
+                {
+                    continue;
+                }
+
                 var monitor = MonitorState.MonitorInfoNamesList.FirstOrDefault(a => a.IdName == item.MonitorIdName);
                 if (monitor != null)
                 {
@@ -455,6 +461,7 @@ namespace RefreshRateWpfApp
                     //line = file.ReadLine();
                     //if (line == GetActualResolutionAndRefresRategString().Split('@')[0])
                     PossibleRefreshrateList.Clear();
+                    var listToLoad = new List<RefreshDataModel>();
 
                     while (!file.EndOfStream)
                     {
@@ -470,6 +477,15 @@ namespace RefreshRateWpfApp
                             MonitorIdName = MonitorName,
                             Choosed = true
                         };
+
+                        //for same monitors skip when tay aren't in system
+                        if (!MonitorState.MonitorInfoNamesList.Any(a => a.IdName == item.MonitorIdName 
+                                                                    && a.DisplayName==item.MonitorDisplay) 
+                            && MonitorState.MonitorInfoNamesList.Count(a => a.IdName == item.MonitorIdName)>1)
+                        {
+                            continue;
+                        }
+
 
                         PossibleRefreshrateList.Add(item);
                         _actualTryList.Add(item);
