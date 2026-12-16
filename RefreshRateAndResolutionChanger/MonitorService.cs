@@ -76,7 +76,8 @@ namespace RefreshRateAndResolutionChanger
 
             // znajdź DISPLAY
 
-            var targetDisplay = MonitorState.MonitorInfoNamesList.FirstOrDefault(m => m.IdName == resSettings.MonitorIdName)?.DisplayName;
+            //var targetDisplay = MonitorState.MonitorInfoNamesList.FirstOrDefault(m => m.IdName == resSettings.MonitorIdName)?.DisplayName;
+            var targetDisplay = resSettings.MonitorDisplay;
 
             if (targetDisplay == null)
             {
