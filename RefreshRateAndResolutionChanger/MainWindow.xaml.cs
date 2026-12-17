@@ -400,7 +400,6 @@ namespace RefreshRateWpfApp
                     }
 
                     var menuItem = new MenuItem();
-                    menuItem.Header = item.FullName;
 
                     //var monitorsList = list.Select(a => a.DisplayNumber).Distinct().ToList();
                     //var isDsplayedMonitorNumber = IsMoreThenOneMonitor || monitorsList.Count > 1 ? true : int.Parse(monitorsList.First()) > 1 ? true : false;
