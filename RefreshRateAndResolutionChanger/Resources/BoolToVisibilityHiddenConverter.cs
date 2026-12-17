@@ -53,13 +53,12 @@ namespace RefreshRateAndResolutionChanger.Resources
                 return false;
 
             // Jeśli w systemie jest więcej niż 1 taki sam model -> musi zgadzać się i IdName, i DisplayName
-            if (monitors.Count(m => m.IdName == item.MonitorIdName) > 1)
-            {
-                return monitors.Any(m => m.IdName == item.MonitorIdName && m.DisplayName == item.MonitorDisplay);
-            }
+            bool isConnected = item.IsDuplicateModel
+                        ? monitors.Any(m => m.IdName == item.MonitorIdName && m.DisplayName == item.MonitorDisplay)
+                        : monitors.Any(m => m.IdName == item.MonitorIdName);
 
             // Dla pojedynczego modelu -> wystarczy, że jest podpięty
-            return monitors.Any(m => m.IdName == item.MonitorIdName);
+            return isConnected;
         }
 
 
