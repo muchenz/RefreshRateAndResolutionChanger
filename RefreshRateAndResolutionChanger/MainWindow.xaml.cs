@@ -260,7 +260,7 @@ namespace RefreshRateWpfApp
 
 
         //List<MonitorDeviceInfo> monitorInfoHandlesList = new List<MonitorDeviceInfo>();
-        public List<string> MonitorsIdNameListString => MonitorState.MonitorInfoNamesList.Select(a => a.IdName).ToList();
+        public List<MonitorInfo> MonitorInfoList => MonitorState.MonitorInfoNamesList;
 
         public bool IsDuplicationMode => MonitorState.MonitorInfoNamesList.GroupBy(a => a.DisplayName).Any(a => a.Count() > 1);
 
@@ -287,7 +287,7 @@ namespace RefreshRateWpfApp
                 SetTrayFromActualTryList();
 
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsDuplicationMode)));
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(MonitorsIdNameListString)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(MonitorInfoList)));
             }
         }
         private void SetProperDisplayNumberInPossibleRefreshrateList()

@@ -155,8 +155,8 @@
                                 <Button FontSize="16" Margin="0,-2,5,-2" Padding="8,1,8,1" Click="Button_Click_TestAsync" Content="Test">
                                     <Button.IsEnabled>
                                         <MultiBinding Converter="{StaticResource DisableTestButton}">
-                                            <Binding Path="MonitorIdName" />
-                                            <Binding Path="MonitorsIdNameListString"  RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                            <Binding />
+                                            <Binding Path="MonitorInfoList"  RelativeSource="{RelativeSource AncestorType=Window}"/>
                                         </MultiBinding>
                                     </Button.IsEnabled>
 

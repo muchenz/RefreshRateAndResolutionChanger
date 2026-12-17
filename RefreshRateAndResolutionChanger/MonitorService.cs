@@ -108,8 +108,8 @@ namespace RefreshRateAndResolutionChanger
             var screenHeight = height / dpiScaleY;
                         
 
-            var scaledWidth = popupWidth / dpiScaleX;
-            var scaledHeight = popupHeight / dpiScaleY;
+            //var scaledWidth = popupWidth / dpiScaleX;
+            //var scaledHeight = popupHeight / dpiScaleY;
 
             var offsetX = (screenWidth - popupWidth) / 2;
             var offsetY = (screenHeight - popupHeight) / 2;

@@ -1,6 +1,8 @@
-﻿using System;
+﻿using RefreshRateWpfApp;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Windows;
 using System.Windows.Data;
 
@@ -39,10 +41,10 @@ namespace RefreshRateAndResolutionChanger.Resources
     {
         public object Convert(object[] value, Type targetType, object parameter, CultureInfo culture)
         {
-            var  currentMonitor = (string)value[0];
-            List<string> monitorList = (List<string>)value[1];
+            var  currentMonitor = (RefreshDataModel)value[0];
+            List<MonitorInfo> monitorList = (List<MonitorInfo>)value[1];
 
-            return monitorList.Contains(currentMonitor);
+            return monitorList.Select(a=>a.IdName).Contains(currentMonitor.MonitorIdName);
         }
 
         public object[] ConvertBack(object value, Type[] targetType, object parameter, CultureInfo culture)
