@@ -473,7 +473,6 @@ namespace RefreshRateWpfApp
                     //line = file.ReadLine();
                     //if (line == GetActualResolutionAndRefresRategString().Split('@')[0])
                     PossibleRefreshrateList.Clear();
-                    var listToLoad = new List<RefreshDataModel>();
 
                     while (!file.EndOfStream)
                     {
