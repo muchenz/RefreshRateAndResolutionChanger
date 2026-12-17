@@ -416,8 +416,12 @@ namespace RefreshRateWpfApp
             List<string> listToSave = new List<string> { RunStartup.ToString(), RunAsMinimalized.ToString(), IsAllResolutionMode.ToString(), TestTime.ToString(), "<RES>" };
 
             //listToSave.Add(this.textBlockActualRefreshRate.Text.Split('@')[0]);
+            foreach (var item in PossibleRefreshrateList.ToList())
+            {
+                item.IsDuplicateModel = MonitorState.MonitorInfoNamesList.Count(a => a.IdName == item.MonitorIdName) > 1;
+            }
 
-            PossibleRefreshrateList.Where(a => a.Choosed).Select(a => a.FullNameWithMonitorDisplayAndName.ToString()).ToList().ForEach(a => listToSave.Add(a));
+            PossibleRefreshrateList.Where(a => a.Choosed).Select(a => a.FullNameWithMonitorDisplayAndName + "@" + a.IsDuplicateModel ).ToList().ForEach(a => listToSave.Add(a));
 
             // using (var file = new StreamWriter("RefreshRate.cfg"))
             //var path = Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), "RefreshRate.cfg");
@@ -466,7 +470,7 @@ namespace RefreshRateWpfApp
                     while (!file.EndOfStream)
                     {
                         line = file.ReadLine();
-                        var (Width, Height, Refresh, MonitorDisplay, MonitorName) = GetResAndFreqAndMonitorFromString(line);
+                        var (Width, Height, Refresh, MonitorDisplay, MonitorName, IsDuplicateModel) = GetResAndFreqAndMonitorFromString(line);
 
                         var item = new RefreshDataModel
                         {
@@ -475,7 +479,8 @@ namespace RefreshRateWpfApp
                             Width = Width,
                             MonitorDisplay = MonitorDisplay,
                             MonitorIdName = MonitorName,
-                            Choosed = true
+                            Choosed = true,
+                            IsDuplicateModel = IsDuplicateModel
                         };
 
                         //for same monitors skip when tay aren't in system
@@ -569,13 +574,14 @@ namespace RefreshRateWpfApp
 
         //eg. 1920 x 1600 @ 60Hz"
 
-        private (uint Width, uint Height, uint Refresh, string MonitorDisplay, string MonitorName) GetResAndFreqAndMonitorFromString(string data)
+        private (uint Width, uint Height, uint Refresh, string MonitorDisplay, string MonitorName, bool IsDuplicateModel) GetResAndFreqAndMonitorFromString(string data)
         {
 
             var split1 = data.Split('@');
 
             var monitorD = split1[2].Trim();
             var monitorN = split1[3].Trim();
+            var duplicateModel = bool.Parse(split1[4].Trim());
             //var refS = split1[1].Substring(0, split1[1].Length - 3).Trim();
             var refS = split1[1].Replace("Hz", "").Trim();
             
@@ -585,7 +591,7 @@ namespace RefreshRateWpfApp
             var widthU = uint.Parse(split1[0].Split('x')[0].Trim());
 
 
-            return (widthU, heightU, refU, monitorD, monitorN);
+            return (widthU, heightU, refU, monitorD, monitorN, duplicateModel);
 
         }
 
@@ -675,6 +681,8 @@ namespace RefreshRateWpfApp
         public string RefreshRateName => RefreshRate + " Hz";
 
         public bool Choosed { get; set; }
+        public bool IsDuplicateModel { get; set; }
+        
 
         public event PropertyChangedEventHandler PropertyChanged;
     }
