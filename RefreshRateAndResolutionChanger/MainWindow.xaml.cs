@@ -203,7 +203,8 @@ namespace RefreshRateWpfApp
             var actualSetting = WinApiWrapper.GetActualResolutionAndRefresRate();
 
             if (actualSetting.FullName.Split('@')[0] == this.textBlockActualRefreshRate.Text.Split('@')[0]
-                && actualSetting.MonitorIdName == ((RefreshDataModel)header.Tag).MonitorIdName)
+                && actualSetting.MonitorIdName == ((RefreshDataModel)header.Tag).MonitorIdName
+                && actualSetting.MonitorDisplay == ((RefreshDataModel)header.Tag).MonitorDisplay)
             {
                 SetLabelRefreshRateAndHeader(actualSetting);
             }
@@ -695,7 +696,8 @@ namespace RefreshRateWpfApp
             return x.Width == y.Width &&
                    x.Height == y.Height &&
                    x.RefreshRate == y.RefreshRate &&
-                   x.MonitorIdName == y.MonitorIdName;
+                   x.MonitorIdName == y.MonitorIdName &&
+                   x.DisplayNumber == y.DisplayNumber;
         }
 
         public int GetHashCode(RefreshDataModel obj)
@@ -709,6 +711,7 @@ namespace RefreshRateWpfApp
                 hash = hash * 23 + obj.Height.GetHashCode();
                 hash = hash * 23 + obj.RefreshRate.GetHashCode();
                 hash = hash * 23 + (obj.MonitorIdName?.GetHashCode() ?? 0);
+                hash = hash * 23 + (obj.DisplayNumber?.GetHashCode() ?? 0);
                 return hash;
             }
         }
