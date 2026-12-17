@@ -14,6 +14,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Policy;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -387,7 +388,12 @@ namespace RefreshRateWpfApp
                     //    continue;
                     //}
 
-                    if (!MonitorState.MonitorInfoNamesList.Select(a => a.IdName).Contains(item.MonitorIdName))
+                    bool isConnected = item.IsDuplicateModel
+                      ? MonitorState.MonitorInfoNamesList.Any(m => m.IdName == item.MonitorIdName && m.DisplayName == item.MonitorDisplay)
+                      : MonitorState.MonitorInfoNamesList.Any(m => m.IdName == item.MonitorIdName);
+
+
+                    if (!isConnected)
                     {
                         continue;
                     }
