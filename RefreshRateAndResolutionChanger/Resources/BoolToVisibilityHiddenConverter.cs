@@ -37,15 +37,31 @@ namespace RefreshRateAndResolutionChanger.Resources
         }
     }
 
-    public class DisableTestButtonConverter :  IMultiValueConverter
+    public class DisableTestButtonConverter : IMultiValueConverter
     {
+        //public object Convert(object[] value, Type targetType, object parameter, CultureInfo culture)
+        //{
+        //    var  currentMonitor = (RefreshDataModel)value[0];
+        //    List<MonitorInfo> monitorList = (List<MonitorInfo>)value[1];
+
+        //    return monitorList.Select(a=>a.IdName).Contains(currentMonitor.MonitorIdName);
+        //}
+
         public object Convert(object[] value, Type targetType, object parameter, CultureInfo culture)
         {
-            var  currentMonitor = (RefreshDataModel)value[0];
-            List<MonitorInfo> monitorList = (List<MonitorInfo>)value[1];
+            if (!(value[0] is RefreshDataModel item && value[1] is List<MonitorInfo> monitors))
+                return false;
 
-            return monitorList.Select(a=>a.IdName).Contains(currentMonitor.MonitorIdName);
+            // Jeśli w systemie jest więcej niż 1 taki sam model -> musi zgadzać się i IdName, i DisplayName
+            if (monitors.Count(m => m.IdName == item.MonitorIdName) > 1)
+            {
+                return monitors.Any(m => m.IdName == item.MonitorIdName && m.DisplayName == item.MonitorDisplay);
+            }
+
+            // Dla pojedynczego modelu -> wystarczy, że jest podpięty
+            return monitors.Any(m => m.IdName == item.MonitorIdName);
         }
+
 
         public object[] ConvertBack(object value, Type[] targetType, object parameter, CultureInfo culture)
         {

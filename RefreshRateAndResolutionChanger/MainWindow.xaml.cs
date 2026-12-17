@@ -25,6 +25,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Threading;
+using static MaterialDesignThemes.Wpf.Theme.ToolBar;
 using static RefreshRateWpfApp.MainWindow;
 
 namespace RefreshRateWpfApp
@@ -295,7 +296,7 @@ namespace RefreshRateWpfApp
             foreach (var item in PossibleRefreshrateList)
             {
                 // for same monitors skip 
-                if (MonitorState.MonitorInfoNamesList.Count(a =>a.IdName == item.MonitorIdName) > 1)
+                if (item.IsDuplicateModel)
                 {
                     continue;
                 }
@@ -482,16 +483,7 @@ namespace RefreshRateWpfApp
                             Choosed = true,
                             IsDuplicateModel = IsDuplicateModel
                         };
-
-                        //for same monitors skip when tay aren't in system
-                        if (!MonitorState.MonitorInfoNamesList.Any(a => a.IdName == item.MonitorIdName 
-                                                                    && a.DisplayName==item.MonitorDisplay) 
-                            && MonitorState.MonitorInfoNamesList.Count(a => a.IdName == item.MonitorIdName)>1)
-                        {
-                            continue;
-                        }
-
-
+                                               
                         PossibleRefreshrateList.Add(item);
                         _actualTryList.Add(item);
                     }
@@ -1336,7 +1328,8 @@ namespace RefreshRateWpfApp
                         Height = devMode.dmPelsHeight,
                         Width = devMode.dmPelsWidth,
                         MonitorDisplay = actualMonSet.MonitorDisplay,
-                        MonitorIdName = actualMonSet.MonitorIdName
+                        MonitorIdName = actualMonSet.MonitorIdName,
+                        IsDuplicateModel= MonitorState.MonitorInfoNamesList.Count(a => a.IdName == actualMonSet.MonitorIdName) > 1
                     };
 
                     //probably to remove this if statement (this cause lost choosed item when resolution changes)
