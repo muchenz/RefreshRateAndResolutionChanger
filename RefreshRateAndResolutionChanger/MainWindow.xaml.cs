@@ -428,7 +428,7 @@ namespace RefreshRateWpfApp
                 item.IsDuplicateModel = MonitorState.MonitorInfoNamesList.Count(a => a.IdName == item.MonitorIdName) > 1;
             }
 
-            PossibleRefreshrateList.Where(a => a.Choosed).Select(a => a.FullNameWithMonitorDisplayAndName + "@" + a.IsDuplicateModel ).ToList().ForEach(a => listToSave.Add(a));
+            PossibleRefreshrateList.Where(a => a.Choosed).Select(a => a.FullNameWithMonitorDisplayAndName + " @ " + a.IsDuplicateModel ).ToList().ForEach(a => listToSave.Add(a));
 
             // using (var file = new StreamWriter("RefreshRate.cfg"))
             //var path = Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), "RefreshRate.cfg");
